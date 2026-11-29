@@ -129,6 +129,8 @@ main { max-width: 1200px; margin: 0 auto; padding: 18px 14px 60px; }
 // iroiroai と同じデータ（Notion → Cloudflare Worker）から「ゲーム」だけを表示する
 const WORKER_URL = 'https://sparkling-water-9d71.tofya17.workers.dev';
 const TARGET_CAT = 'ゲーム';
+// カテゴリが「ゲーム」以外でも、ここにURLを書けばぴよゲームズに載る
+const EXTRA_URLS = ['https://sorafjah.github.io/densha2/'];
 const NEW_DAYS = 7; // 何日以内を新着とするか
 
 let games = [];
@@ -154,7 +156,7 @@ async function loadData() {
     const res = await fetch(WORKER_URL);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const all = await res.json();
-    games = all.filter(a => a.cat === TARGET_CAT);
+    games = all.filter(a => a.cat === TARGET_CAT || EXTRA_URLS.includes(a.url));
     games.sort((a, b) => {
       const da = a.date ? new Date(a.date) : new Date(0);
       const db = b.date ? new Date(b.date) : new Date(0);
