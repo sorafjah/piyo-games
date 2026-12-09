@@ -193,7 +193,7 @@ function render() {
 
   const list = games;
   // ゲームの本数（一覧に出している数をそのまま数える）
-  document.getElementById('gameCount').textContent = list.length ? `ぜんぶで ${list.length} ほん` : '';
+  document.getElementById('gameCount').textContent = list.length ? `ゲーム${list.length}本` : '';
 
   if (list.length) {
     const grid = document.createElement('div');
